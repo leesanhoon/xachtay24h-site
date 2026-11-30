@@ -82,8 +82,11 @@
 <div class="tx"><div class="br">Franklin</div><h3>FL5220</h3><span class="price">3.050.000đ</span></div></a></div><nav class="pager" id="pager"></nav><p class="empty" id="empty">Chưa có mẫu phù hợp – nhắn shop để được tìm mẫu ạ.</p></div>
 <script>
 let g=location.hash.slice(1)||'all',cat='';const B=document.getElementById('brand'),P=document.getElementById('price');
-const PER=10;let pg=1;
-function apply(keep){if(!keep)pg=1;let n=0;const [lo,hi]=(P.value||'0-99999999').split('-').map(Number);
+const GR=document.getElementById('grid');let PER=10,pg=1;
+/* full rows only: per page = smallest multiple of the column count >= 10 (2 cols->10, 3->12, 4->12, 5->10) */
+function per(){const c=getComputedStyle(GR).gridTemplateColumns.split(' ').filter(Boolean).length||1;return c*Math.ceil(10/c)}
+addEventListener('resize',()=>{const p=per();if(p!=PER){pg=Math.floor((pg-1)*PER/p)+1;PER=p;apply(1)}});
+function apply(keep){if(!keep)pg=1;PER=per();let n=0;const [lo,hi]=(P.value||'0-99999999').split('-').map(Number);
 document.querySelectorAll('.card').forEach(c=>{const ok=(!cat||c.dataset.c==cat)&&(g=='all'||c.dataset.g==g||c.dataset.g=='unisex')&&(!B.value||c.dataset.b==B.value)&&(+c.dataset.k>=lo&&+c.dataset.k<hi);
 if(ok)n++;c.style.display=ok&&n>(pg-1)*PER&&n<=pg*PER?'':'none'});
 const np=Math.ceil(n/PER),pr=document.getElementById('pager');let h='';
