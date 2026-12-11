@@ -47,6 +47,10 @@ select.chip{appearance:none;padding-right:16px}
 .th{flex:0 0 72px;height:72px;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;cursor:pointer;background:#fff;opacity:.7}
 .th img{width:100%;height:100%;object-fit:cover}
 .th.on,.th:hover{opacity:1;border-color:var(--tan)}
+.sl[hidden],.th[hidden]{display:none}
+.colors{margin:14px 0 4px}.colors .lbl{font-size:13px;color:var(--brown);font-weight:500;margin-bottom:8px}
+.colors .row{display:flex;flex-wrap:wrap;gap:8px}.cchip{font-size:13px;padding:8px 14px;min-height:40px}
+.cname{font-weight:600;color:var(--ink)}
 .lb{position:fixed;inset:0;background:rgba(20,16,13,.96);z-index:100;display:flex;align-items:center;justify-content:center}
 .lb[hidden]{display:none}
 .lb img{max-width:100vw;max-height:100vh;object-fit:contain;transition:transform .2s;touch-action:pinch-zoom}
