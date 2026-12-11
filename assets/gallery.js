@@ -5,7 +5,8 @@ let sl=allS,th=allT,n=sl.length;const cnt=document.getElementById('cnt'),cname=d
 const main=t.parentElement,pv=main.querySelector('.prev'),nx=main.querySelector('.next');let i=0;
 const go=k=>{k=Math.max(0,Math.min(n-1,k));t.scrollTo({left:k*t.clientWidth,behavior:'smooth'})};
 const upd=()=>{i=Math.max(0,Math.min(n-1,Math.round(t.scrollLeft/t.clientWidth)));cnt.textContent=(i+1)+' / '+n;
- th.forEach((b,k)=>b.classList.toggle('on',k==i));if(th[i])th[i].scrollIntoView({block:'nearest',inline:'nearest'});
+ th.forEach((b,k)=>b.classList.toggle('on',k==i));const tb=th[i]&&th[i].parentElement;
+ if(tb){const b=th[i],l=b.offsetLeft-tb.offsetLeft;if(l<tb.scrollLeft||l+b.offsetWidth>tb.scrollLeft+tb.clientWidth)tb.scrollTo({left:l-8,behavior:'smooth'})}
  if(pv){pv.disabled=i==0;nx.disabled=i==n-1}};
 const pick=c=>{const ok=e=>!c||e.dataset.c===c;
  allS.forEach(e=>e.hidden=!ok(e));allT.forEach(e=>e.hidden=!ok(e));
